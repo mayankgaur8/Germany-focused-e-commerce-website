@@ -1,0 +1,757 @@
+// Prisma schema for Grüne Markt — German sustainable e-commerce platform
+// Review with a German Steuerberater before production use for VAT/compliance fields.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ---------------------------------------------------------------------------
+// ENUMS
+// ---------------------------------------------------------------------------
+
+enum UserRole {
+  CUSTOMER
+  ADMIN
+  SUPPLIER
+}
+
+enum ProductType {
+  DIRECT
+  DROPSHIP
+  AFFILIATE
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+  REFUNDED
+  RETURN_REQUESTED
+  RETURNED
+}
+
+enum PaymentStatus {
+  PENDING
+  AUTHORISED
+  CAPTURED
+  FAILED
+  REFUNDED
+  PARTIALLY_REFUNDED
+}
+
+enum PaymentProvider {
+  STRIPE
+  PAYPAL
+  KLARNA
+  BANK_TRANSFER
+  INVOICE
+}
+
+enum ShipmentStatus {
+  PENDING
+  LABEL_CREATED
+  PICKED_UP
+  IN_TRANSIT
+  DELIVERED
+  FAILED
+  RETURNED
+}
+
+enum ReturnStatus {
+  REQUESTED
+  APPROVED
+  REJECTED
+  RECEIVED
+  REFUNDED
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  PAUSED
+  CANCELLED
+  PAST_DUE
+}
+
+enum SubscriptionInterval {
+  WEEKLY
+  BIWEEKLY
+  MONTHLY
+  QUARTERLY
+}
+
+enum ConsentType {
+  EMAIL_MARKETING
+  ANALYTICS
+  THIRD_PARTY
+  TERMS_ACCEPTED
+  WITHDRAWAL_WAIVER
+}
+
+enum PackagingCategory {
+  SALES_PACKAGING
+  GROUPED_PACKAGING
+  TRANSPORT_PACKAGING
+  SERVICE_PACKAGING
+}
+
+// ---------------------------------------------------------------------------
+// AUTH / USERS
+// ---------------------------------------------------------------------------
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  emailVerified DateTime?
+  name          String?
+  passwordHash  String?
+  role          UserRole  @default(CUSTOMER)
+  avatarUrl     String?
+  locale        String    @default("de")
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  addresses       Address[]
+  orders          Order[]
+  subscriptions   Subscription[]
+  consentLogs     ConsentLog[]
+  emailSubscriber EmailSubscriber?
+  sessions        Session[]
+  accounts        Account[]
+
+  @@index([email])
+  @@map("users")
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@map("accounts")
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("sessions")
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+  @@map("verification_tokens")
+}
+
+model Address {
+  id         String   @id @default(cuid())
+  userId     String
+  firstName  String
+  lastName   String
+  company    String?
+  street     String
+  houseNo    String
+  addressLine2 String?
+  city       String
+  postalCode String
+  country    String   @default("DE")
+  isDefault  Boolean  @default(false)
+  createdAt  DateTime @default(now())
+
+  user   User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  orders Order[]
+
+  @@map("addresses")
+}
+
+// ---------------------------------------------------------------------------
+// CATALOG
+// ---------------------------------------------------------------------------
+
+model TaxClass {
+  id          String   @id @default(cuid())
+  name        String   // e.g. "Standard 19%", "Reduced 7%", "Zero 0%"
+  rate        Decimal  @db.Decimal(5, 4) // e.g. 0.1900
+  description String?
+  // NOTE: Tax rates must be verified with a German Steuerberater before use.
+  products    Product[]
+
+  @@map("tax_classes")
+}
+
+model Category {
+  id          String     @id @default(cuid())
+  name        String
+  slug        String     @unique
+  description String?
+  imageUrl    String?
+  parentId    String?
+  sortOrder   Int        @default(0)
+  isActive    Boolean    @default(true)
+  createdAt   DateTime   @default(now())
+
+  parent   Category?  @relation("CategoryTree", fields: [parentId], references: [id])
+  children Category[] @relation("CategoryTree")
+  products Product[]
+
+  @@map("categories")
+}
+
+model Collection {
+  id          String    @id @default(cuid())
+  name        String
+  slug        String    @unique
+  description String?
+  imageUrl    String?
+  isActive    Boolean   @default(true)
+  sortOrder   Int       @default(0)
+  createdAt   DateTime  @default(now())
+
+  products CollectionProduct[]
+
+  @@map("collections")
+}
+
+model CollectionProduct {
+  collectionId String
+  productId    String
+  sortOrder    Int    @default(0)
+
+  collection Collection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
+  product    Product    @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@id([collectionId, productId])
+  @@map("collection_products")
+}
+
+model Producer {
+  id           String   @id @default(cuid())
+  name         String
+  slug         String   @unique
+  bio          String?  @db.Text
+  story        String?  @db.Text
+  logoUrl      String?
+  imageUrl     String?
+  region       String?
+  country      String   @default("DE")
+  websiteUrl   String?
+  certifications String[] // e.g. ["Bio", "Demeter", "Fairtrade"]
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+
+  products Product[]
+
+  @@map("producers")
+}
+
+model Supplier {
+  id               String   @id @default(cuid())
+  name             String
+  contactEmail     String?
+  contactPhone     String?
+  country          String
+  isEuBased        Boolean  @default(true)
+  dropshippingEnabled Boolean @default(false)
+  leadTimeDays     Int?
+  minimumOrderValue Decimal? @db.Decimal(10, 2)
+  notes            String?  @db.Text
+  // Compliance: confirm responsible economic operator status for EU product safety
+  responsibleEconomicOperator Boolean @default(false)
+  createdAt        DateTime @default(now())
+
+  products Product[]
+
+  @@map("suppliers")
+}
+
+model Product {
+  id          String      @id @default(cuid())
+  name        String
+  slug        String      @unique
+  description String?     @db.Text
+  shortDesc   String?
+  productType ProductType @default(DIRECT)
+
+  // Pricing
+  priceGross  Decimal   @db.Decimal(10, 2) // Consumer-facing price incl. VAT (Germany standard)
+  compareAtPrice Decimal? @db.Decimal(10, 2)
+  taxClassId  String?
+  taxClass    TaxClass? @relation(fields: [taxClassId], references: [id])
+
+  // Media
+  images      ProductImage[]
+
+  // Categorisation
+  categoryId  String?
+  category    Category? @relation(fields: [categoryId], references: [id])
+  collections CollectionProduct[]
+
+  // Relations
+  producerId  String?
+  producer    Producer? @relation(fields: [producerId], references: [id])
+  supplierId  String?
+  supplier    Supplier? @relation(fields: [supplierId], references: [id])
+
+  // Inventory (simple; use variants for SKU-level)
+  sku         String?   @unique
+  stock       Int       @default(0)
+  lowStockThreshold Int @default(5)
+  trackStock  Boolean   @default(true)
+
+  // Variants
+  variants    ProductVariant[]
+
+  // Flags
+  isActive    Boolean   @default(true)
+  isFeatured  Boolean   @default(false)
+  isBestSeller Boolean  @default(false)
+  isSubscribable Boolean @default(false)
+  isGiftBoxItem  Boolean @default(false)
+  euOnlyShipping Boolean @default(false)
+
+  // Sustainability
+  sustainableClaims String[] // e.g. ["Zero waste", "Refillable", "EU organic"]
+  certifications    String[] // e.g. ["EU Bio Logo", "Blue Angel"]
+  // IMPORTANT: Only use certified labels per their official rules. Legal review required.
+  producerStory     String?  @db.Text
+  countryOfOrigin   String?
+
+  // Food-specific (isFood = true activates these fields)
+  isFood            Boolean  @default(false)
+  ingredients       String?  @db.Text
+  allergens         String[] // e.g. ["gluten", "nuts", "milk"]
+  storageInstructions String?
+  bestBeforeNote    String?  // "Best before date printed on packaging"
+  nutritionInfo     Json?    // Flexible JSON for nutrition table
+
+  // Compliance
+  packagingCategory PackagingCategory?
+  lucidRequired     Boolean  @default(false)
+  // LUCID registration required if placing packaged goods on German market
+  withdrawalExemptionNote String?
+  // e.g. "Perishable food — withdrawal right may not apply. Legal review required."
+
+  // Affiliate
+  affiliateUrl      String?
+  affiliateDisclosure String?
+  affiliateCommission Decimal? @db.Decimal(5, 4) // e.g. 0.0800 = 8%
+
+  // SEO
+  metaTitle       String?
+  metaDescription String?
+
+  // Shipping
+  weightGrams     Int?
+  dimensionsCm    Json?    // {l, w, h}
+
+  // Dropshipping flag
+  dropshipSupplierId String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  orderItems       OrderItem[]
+  cartItems        CartItem[]
+  packagingRecords PackagingRecord[]
+
+  @@index([slug])
+  @@index([categoryId])
+  @@index([productType])
+  @@index([isActive])
+  @@map("products")
+}
+
+model ProductImage {
+  id        String  @id @default(cuid())
+  productId String
+  url       String
+  altText   String?
+  sortOrder Int     @default(0)
+  isPrimary Boolean @default(false)
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@map("product_images")
+}
+
+model ProductVariant {
+  id         String  @id @default(cuid())
+  productId  String
+  name       String  // e.g. "500ml", "Refill Pack"
+  sku        String? @unique
+  priceGross Decimal @db.Decimal(10, 2)
+  stock      Int     @default(0)
+  attributes Json?   // {size: "500ml", scent: "Citrus"}
+  imageUrl   String?
+  isActive   Boolean @default(true)
+
+  product    Product     @relation(fields: [productId], references: [id], onDelete: Cascade)
+  orderItems OrderItem[]
+  cartItems  CartItem[]
+
+  @@map("product_variants")
+}
+
+// ---------------------------------------------------------------------------
+// CART
+// ---------------------------------------------------------------------------
+
+model Cart {
+  id        String   @id @default(cuid())
+  sessionId String?  @unique // for guest carts
+  userId    String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  expiresAt DateTime?
+
+  items CartItem[]
+
+  @@map("carts")
+}
+
+model CartItem {
+  id        String  @id @default(cuid())
+  cartId    String
+  productId String
+  variantId String?
+  quantity  Int
+
+  cart    Cart           @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  product Product        @relation(fields: [productId], references: [id])
+  variant ProductVariant? @relation(fields: [variantId], references: [id])
+
+  @@unique([cartId, productId, variantId])
+  @@map("cart_items")
+}
+
+// ---------------------------------------------------------------------------
+// ORDERS
+// ---------------------------------------------------------------------------
+
+model Order {
+  id              String      @id @default(cuid())
+  orderNumber     String      @unique @default(cuid())
+  userId          String?
+  guestEmail      String?
+  status          OrderStatus @default(PENDING)
+
+  // Address snapshot (stored at time of order)
+  shippingAddress Json
+  billingAddress  Json?
+
+  addressId       String?
+  address         Address? @relation(fields: [addressId], references: [id])
+
+  // Pricing
+  subtotalGross   Decimal  @db.Decimal(10, 2)
+  shippingCost    Decimal  @db.Decimal(10, 2) @default(0)
+  discountAmount  Decimal  @db.Decimal(10, 2) @default(0)
+  totalGross      Decimal  @db.Decimal(10, 2)
+  vatBreakdown    Json     // [{rate: 0.19, net: X, vat: Y}, ...]
+  // NOTE: VAT breakdown must be reviewed with a Steuerberater for compliance.
+
+  currency        String   @default("EUR")
+  locale          String   @default("de")
+
+  notes           String?
+  couponCode      String?
+
+  // OSS flag for cross-border EU sales
+  isOssSale       Boolean  @default(false)
+  destinationCountry String @default("DE")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user      User?      @relation(fields: [userId], references: [id])
+  items     OrderItem[]
+  payments  Payment[]
+  shipments Shipment[]
+  returns   Return[]
+
+  @@index([userId])
+  @@index([status])
+  @@index([orderNumber])
+  @@map("orders")
+}
+
+model OrderItem {
+  id        String  @id @default(cuid())
+  orderId   String
+  productId String
+  variantId String?
+  name      String  // snapshot
+  sku       String?
+  quantity  Int
+  unitPriceGross Decimal @db.Decimal(10, 2)
+  totalGross     Decimal @db.Decimal(10, 2)
+  vatRate        Decimal @db.Decimal(5, 4)
+  productType    ProductType
+
+  order   Order          @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product Product        @relation(fields: [productId], references: [id])
+  variant ProductVariant? @relation(fields: [variantId], references: [id])
+
+  @@map("order_items")
+}
+
+// ---------------------------------------------------------------------------
+// PAYMENTS
+// ---------------------------------------------------------------------------
+
+model Payment {
+  id              String          @id @default(cuid())
+  orderId         String
+  provider        PaymentProvider
+  status          PaymentStatus   @default(PENDING)
+  amount          Decimal         @db.Decimal(10, 2)
+  currency        String          @default("EUR")
+  providerRef     String?         // Stripe PaymentIntent ID / PayPal order ID
+  providerPayload Json?           // raw webhook/response snapshot
+  refundedAmount  Decimal?        @db.Decimal(10, 2)
+  failureReason   String?
+  paidAt          DateTime?
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@map("payments")
+}
+
+// ---------------------------------------------------------------------------
+// SHIPMENTS & RETURNS
+// ---------------------------------------------------------------------------
+
+model Shipment {
+  id             String         @id @default(cuid())
+  orderId        String
+  carrier        String?
+  trackingNumber String?
+  trackingUrl    String?
+  status         ShipmentStatus @default(PENDING)
+  shippedAt      DateTime?
+  estimatedDelivery DateTime?
+  deliveredAt    DateTime?
+  createdAt      DateTime       @default(now())
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@map("shipments")
+}
+
+model Return {
+  id          String       @id @default(cuid())
+  orderId     String
+  reason      String
+  status      ReturnStatus @default(REQUESTED)
+  notes       String?
+  refundAmount Decimal?    @db.Decimal(10, 2)
+  // German law: 14-day withdrawal right applies to most distance sales.
+  // Exceptions (e.g. perishable food, sealed hygiene) must be clearly communicated.
+  // Legal review required before configuring withdrawal exemptions.
+  requestedAt DateTime     @default(now())
+  resolvedAt  DateTime?
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@map("returns")
+}
+
+// ---------------------------------------------------------------------------
+// SUBSCRIPTIONS
+// ---------------------------------------------------------------------------
+
+model Subscription {
+  id            String               @id @default(cuid())
+  userId        String
+  status        SubscriptionStatus   @default(ACTIVE)
+  interval      SubscriptionInterval @default(MONTHLY)
+  nextBillingAt DateTime
+  cancelledAt   DateTime?
+  pausedUntil   DateTime?
+  stripeSubId   String?              @unique
+  createdAt     DateTime             @default(now())
+  updatedAt     DateTime             @updatedAt
+
+  user  User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items SubscriptionItem[]
+
+  @@map("subscriptions")
+}
+
+model SubscriptionItem {
+  id             String  @id @default(cuid())
+  subscriptionId String
+  productId      String
+  variantId      String?
+  quantity       Int     @default(1)
+  unitPriceGross Decimal @db.Decimal(10, 2)
+
+  subscription Subscription @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+
+  @@map("subscription_items")
+}
+
+// ---------------------------------------------------------------------------
+// BLOG
+// ---------------------------------------------------------------------------
+
+model BlogPost {
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  excerpt     String?
+  content     String   @db.Text
+  coverImageUrl String?
+  authorId    String?
+  authorName  String?
+  tags        String[]
+  isPublished Boolean  @default(false)
+  publishedAt DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // SEO
+  metaTitle       String?
+  metaDescription String?
+
+  @@index([slug])
+  @@map("blog_posts")
+}
+
+// ---------------------------------------------------------------------------
+// AFFILIATES
+// ---------------------------------------------------------------------------
+
+model AffiliateProduct {
+  id               String   @id @default(cuid())
+  name             String
+  slug             String   @unique
+  description      String?  @db.Text
+  imageUrl         String?
+  partnerName      String
+  externalUrl      String
+  commissionRate   Decimal? @db.Decimal(5, 4)
+  disclosure       String   @default("Affiliate-Link: Wir erhalten eine Provision ohne Mehrkosten für dich.")
+  // Disclosure required per German media/advertising labeling rules.
+  isActive         Boolean  @default(true)
+  sortOrder        Int      @default(0)
+  createdAt        DateTime @default(now())
+
+  clicks AffiliateClick[]
+
+  @@map("affiliate_products")
+}
+
+model AffiliateClick {
+  id          String   @id @default(cuid())
+  affiliateId String
+  sessionId   String?
+  userId      String?
+  ipHash      String?  // hashed IP — do not store raw IPs without legal basis
+  referrer    String?
+  clickedAt   DateTime @default(now())
+
+  affiliate AffiliateProduct @relation(fields: [affiliateId], references: [id], onDelete: Cascade)
+
+  @@map("affiliate_clicks")
+}
+
+// ---------------------------------------------------------------------------
+// EMAIL / CONSENT
+// ---------------------------------------------------------------------------
+
+model EmailSubscriber {
+  id              String    @id @default(cuid())
+  email           String    @unique
+  userId          String?   @unique
+  firstName       String?
+  status          String    @default("PENDING") // PENDING | CONFIRMED | UNSUBSCRIBED
+  doubleOptInToken String?  @unique
+  confirmedAt     DateTime?
+  unsubscribedAt  DateTime?
+  source          String?   // "homepage", "checkout", "popup"
+  createdAt       DateTime  @default(now())
+
+  user User? @relation(fields: [userId], references: [id])
+  // Double opt-in is required for email marketing in Germany (§7 UWG + GDPR).
+
+  @@map("email_subscribers")
+}
+
+model ConsentLog {
+  id          String      @id @default(cuid())
+  userId      String?
+  sessionId   String?
+  consentType ConsentType
+  given       Boolean
+  ipHash      String?     // hashed — do not store raw IPs without legal basis
+  userAgent   String?
+  createdAt   DateTime    @default(now())
+
+  user User? @relation(fields: [userId], references: [id])
+  // GDPR consent records. Store all consent events. Legal review required.
+
+  @@map("consent_logs")
+}
+
+// ---------------------------------------------------------------------------
+// COMPLIANCE
+// ---------------------------------------------------------------------------
+
+model ComplianceSetting {
+  id    String @id @default(cuid())
+  key   String @unique
+  value String @db.Text
+  notes String?
+  // Examples: lucid_registration_number, oss_registration_number,
+  //           dual_system_provider, vat_number
+  // IMPORTANT: Verify all compliance settings with a German Steuerberater
+  //            and the relevant authorities (ZSVR, BZSt, etc.) before use.
+
+  @@map("compliance_settings")
+}
+
+model PackagingRecord {
+  id              String            @id @default(cuid())
+  productId       String
+  packagingCategory PackagingCategory
+  materialType    String            // e.g. "Glass", "Cardboard", "Plastic PE"
+  weightGrams     Decimal           @db.Decimal(10, 3)
+  isLucidReported Boolean           @default(false)
+  reportingPeriod String?           // e.g. "2025-Q1"
+  notes           String?
+  // LUCID registration and dual-system participation required under German
+  // Packaging Act (VerpackG) for most packaged goods. See verpackungsregister.org
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@map("packaging_records")
+}

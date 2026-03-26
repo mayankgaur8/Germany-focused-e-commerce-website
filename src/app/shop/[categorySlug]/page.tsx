@@ -1,0 +1,10 @@
+import { redirect } from "next/navigation";
+
+interface PageProps {
+  params: Promise<{ categorySlug: string }>;
+}
+
+export default async function CategoryShopRedirectPage({ params }: PageProps) {
+  const { categorySlug } = await params;
+  redirect(`/shop?category=${encodeURIComponent(categorySlug)}`);
+}

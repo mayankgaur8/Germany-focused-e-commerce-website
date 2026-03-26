@@ -1,0 +1,431 @@
+{
+  "meta": {
+    "siteTitle": "Grüne Markt – Sustainable Shopping from Germany & EU",
+    "siteDescription": "Sustainable shopping: organic food, eco household products and regional producers from Germany and the EU.",
+    "templateTitle": "%s | Grüne Markt"
+  },
+  "common": {
+    "addToCart": "Add to Cart",
+    "outOfStock": "Out of Stock",
+    "loading": "Loading...",
+    "error": "An error occurred. Please try again.",
+    "back": "Back",
+    "continue": "Continue",
+    "cancel": "Cancel",
+    "save": "Save",
+    "viewAll": "View all",
+    "close": "Close",
+    "optional": "optional",
+    "required": "Required",
+    "bestseller": "Bestseller",
+    "new": "New",
+    "bio": "Organic",
+    "curated": "Curated",
+    "partner": "Partner",
+    "affiliate": "Affiliate",
+    "food": "Organic / Food",
+    "euOnly": "EU shipping only",
+    "days14Return": "14-day return policy",
+    "euShipping": "Shipping across the EU",
+    "securePayment": "Secure payment",
+    "freeShipping": "Free shipping",
+    "inclVat": "incl. VAT"
+  },
+  "nav": {
+    "shop": "Shop",
+    "sustainableHome": "Sustainable Home",
+    "personalCare": "Personal Care",
+    "foodBeverages": "Food & Beverages",
+    "giftBoxes": "Gift Boxes",
+    "producers": "Producers",
+    "blog": "Blog",
+    "subscriptions": "Subscriptions",
+    "affiliate": "Affiliate Deals",
+    "about": "About Us",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "search": "Search",
+    "account": "Account",
+    "cart": "Cart",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "footer": {
+    "tagline": "Sustainable shopping — direct from local and European producers. Organic certified, plastic-reduced, transparent.",
+    "lucidNote": "LUCID Reg. No.: [enter after registration at verpackungsregister.org]",
+    "shop": "Shop",
+    "sustainableHome": "Sustainable Home",
+    "personalCare": "Personal Care",
+    "foodBeverages": "Food & Beverages",
+    "giftBoxes": "Gift Boxes",
+    "company": "Company",
+    "legal": "Legal",
+    "about": "About Us",
+    "producers": "Producers",
+    "blogGuides": "Blog & Guides",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "impressum": "Legal Notice",
+    "privacy": "Privacy Policy",
+    "terms": "Terms & Conditions",
+    "withdrawal": "Right of Withdrawal",
+    "shippingReturns": "Shipping & Returns",
+    "subscriptions": "Subscriptions",
+    "affiliateDeals": "Affiliate Deals",
+    "allRightsReserved": "All rights reserved.",
+    "sslSecured": "SSL Secured",
+    "packagingRegistered": "Packaging Registered",
+    "returnPolicy": "14-day returns",
+    "euShipping": "EU Shipping",
+    "vatNote": "All prices include statutory VAT plus shipping costs. Subject to errors."
+  },
+  "home": {
+    "hero": {
+      "badge": "Sustainable from Germany & EU",
+      "title": "Shop better.",
+      "titleHighlight": "Live consciously.",
+      "description": "Discover organic food, plastic-free household products and sustainable personal care — directly from verified German and EU producers.",
+      "cta": "Explore now",
+      "ctaProducers": "Our Producers",
+      "trust1": "14-day return policy",
+      "trust2": "Shipping across the EU",
+      "trust3": "Secure payment",
+      "floatProducers": "New Producers",
+      "floatProducersCount": "+12 this week",
+      "floatCertified": "Organic certified",
+      "floatCertifiedSub": "100% verified"
+    },
+    "trust": {
+      "sustainable": "Sustainable & Organic certified",
+      "producers": "German & EU Producers",
+      "packaging": "Packaging registered (LUCID)",
+      "returns": "14-day right of withdrawal",
+      "payment": "PayPal, card & invoice",
+      "shipping": "EU-wide shipping"
+    },
+    "featured": {
+      "title": "Featured Products",
+      "subtitle": "Handpicked — sustainable, transparent and verifiable.",
+      "viewAll": "View all",
+      "allProducts": "All Products"
+    },
+    "purposes": {
+      "title": "Shop by Purpose",
+      "subtitle": "Find exactly what you need — by what you want to achieve, not just by category.",
+      "home": {
+        "title": "Zero-Waste Home",
+        "description": "Refillable cleaners, glass bottles, brushes without plastic",
+        "badge": "Bestseller",
+        "cta": "Explore"
+      },
+      "pantry": {
+        "title": "Pantry Essentials",
+        "description": "Organic spices, honey, teas and regional specialties",
+        "badge": "Organic",
+        "cta": "Explore"
+      },
+      "gifts": {
+        "title": "Gift Boxes",
+        "description": "Curated boxes for every occasion — ready to ship",
+        "badge": "New",
+        "cta": "Explore"
+      },
+      "eu": {
+        "title": "EU Sustainable Finds",
+        "description": "Special products from across the EU — discover what Europe has to offer",
+        "badge": "Curated",
+        "cta": "Explore"
+      }
+    },
+    "featured": {
+      "title": "Featured Products",
+      "subtitle": "Handpicked — sustainable, transparent, verifiable.",
+      "viewAll": "View all"
+    },
+    "producers": {
+      "title": "Our Producers",
+      "subtitle": "We work directly with verified producers — no long supply chains, maximum transparency.",
+      "viewAll": "View all producers"
+    },
+    "subscription": {
+      "badge": "Subscription",
+      "title": "Your sustainable pantry — delivered monthly.",
+      "description": "Choose your subscription package: organic spices, cleaning concentrates or personal care products — regularly and conveniently delivered to your door.",
+      "benefit1": "Pause or cancel at any time",
+      "benefit2": "10% discount on all subscription orders",
+      "benefit3": "Free shipping from the second month",
+      "cta": "Discover subscriptions",
+      "clean": { "title": "Cleaning Plan", "price": "from €18/month" },
+      "pantry": { "title": "Organic Pantry Plan", "price": "from €22/month" },
+      "care": { "title": "Personal Care Plan", "price": "from €24/month" },
+      "gift": { "title": "Gift Plan", "price": "from €35/month" }
+    },
+    "affiliate": {
+      "title": "Partner Recommendations",
+      "subtitle": "Products from our vetted partners — clearly labeled.",
+      "disclosure": "* Affiliate links: We receive a commission for purchases through these links at no extra cost to you. This does not influence our recommendations.",
+      "viewAll": "View all",
+      "badge": "Affiliate *",
+      "toPartner": "To partner →"
+    },
+    "blog": {
+      "title": "Blog & Guides",
+      "subtitle": "Tips for sustainable everyday life.",
+      "viewAll": "All articles"
+    },
+    "producers": {
+      "title": "Our Producers",
+      "subtitle": "We work directly with producers — no long supply chains, maximum transparency.",
+      "viewAll": "View all producers"
+    },
+    "newsletter": {
+      "title": "Stay informed",
+      "subtitle": "New producers, seasonal products and sustainability tips — straight to your inbox.",
+      "placeholder": "your@email.com",
+      "cta": "Subscribe",
+      "loading": "...",
+      "consentText": "I agree to receive emails from Grüne Markt. I can withdraw my consent at any time. More information in the",
+      "privacyLink": "Privacy Policy",
+      "successTitle": "Please confirm your email address!",
+      "successText": "We have sent you a confirmation email (double opt-in).",
+      "errorText": "Error during registration. Please try again."
+    }
+  },
+  "shop": {
+    "title": "Shop",
+    "productsCount": "{count} products",
+    "allProducts": "All Products",
+    "categories": "Categories",
+    "noResults": "No products found.",
+    "noResultsDesc": "Try adjusting your search or filter."
+  },
+  "product": {
+    "addToCart": "Add to Cart",
+    "toPartner": "To Partner",
+    "quantity": "Quantity",
+    "variant": "Variant",
+    "priceNote": "incl. {rate}% VAT plus shipping costs",
+    "euShippingOnly": "Shipping within the EU only.",
+    "withdrawal14": "14-day right of withdrawal. Details in our",
+    "withdrawalLink": "withdrawal policy",
+    "sustainabilityTitle": "Sustainability & Certifications",
+    "certificationsTitle": "Certifications",
+    "producerTitle": "About the Producer",
+    "foodTitle": "Food Information",
+    "ingredients": "Ingredients",
+    "allergens": "Allergens",
+    "storage": "Storage",
+    "bestBefore": "Best Before",
+    "origin": "Origin",
+    "affiliateDisclosure": "Affiliate link — we receive a commission without extra cost to you."
+  },
+  "cart": {
+    "title": "Shopping Cart",
+    "empty": "Your cart is empty",
+    "emptyDesc": "Discover our sustainable products.",
+    "toShop": "Go to Shop",
+    "summary": "Order Summary",
+    "subtotal": "Subtotal",
+    "shipping": "Shipping",
+    "shippingCalculated": "calculated at checkout",
+    "total": "Total",
+    "inclVat": "incl. VAT",
+    "toCheckout": "Proceed to Checkout",
+    "continueShopping": "Continue Shopping"
+  },
+  "checkout": {
+    "title": "Checkout",
+    "stepAddress": "Address",
+    "stepPayment": "Payment",
+    "addressTitle": "Shipping Address",
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "company": "Company",
+    "street": "Street",
+    "houseNo": "No.",
+    "postalCode": "Postal Code",
+    "city": "City",
+    "country": "Country",
+    "continueToPayment": "Continue to Payment",
+    "paymentTitle": "Payment Method",
+    "newsletterConsent": "I would like to receive the newsletter (optional). Consent can be withdrawn at any time.",
+    "termsNote": "By placing your order, you accept our",
+    "termsLink": "Terms & Conditions",
+    "andText": "and",
+    "privacyLink": "Privacy Policy",
+    "placeOrder": "Place Order (PayPal)",
+    "processing": "Processing...",
+    "payNow": "Pay Now",
+    "stripe": { "label": "Credit / Debit Card", "desc": "Visa, Mastercard, SEPA via Stripe" },
+    "paypal": { "label": "PayPal", "desc": "Pay securely with PayPal" },
+    "countries": {
+      "DE": "Germany", "AT": "Austria", "CH": "Switzerland",
+      "FR": "France", "NL": "Netherlands", "BE": "Belgium",
+      "IT": "Italy", "ES": "Spain"
+    }
+  },
+  "orderSummary": {
+    "title": "Order Summary",
+    "vat": "VAT {rate}%",
+    "net": "Net",
+    "total": "Total (incl. VAT)"
+  },
+  "success": {
+    "title": "Thank you for your order!",
+    "orderNumber": "Order number:",
+    "info1": "Confirmation has been sent to your email address.",
+    "info2": "You will receive a shipping notification once your package is on its way.",
+    "info3": "14-day right of withdrawal — details in the",
+    "withdrawalLink": "withdrawal policy",
+    "viewOrders": "View Orders",
+    "continueShopping": "Continue Shopping"
+  },
+  "account": {
+    "loginTitle": "Sign In",
+    "loginSubtitle": "Welcome back to Grüne Markt",
+    "email": "Email Address",
+    "password": "Password",
+    "loginCta": "Sign In",
+    "loginLoading": "Signing in...",
+    "noAccount": "Don't have an account?",
+    "register": "Register",
+    "loginError": "Invalid email address or password.",
+    "registerTitle": "Create Account",
+    "registerSubtitle": "Sustainable shopping at Grüne Markt",
+    "name": "Full Name",
+    "registerCta": "Create Account",
+    "registerLoading": "Creating...",
+    "hasAccount": "Already have an account?",
+    "login": "Sign In",
+    "termsConsent": "By registering, you accept our",
+    "termsLink": "Terms & Conditions",
+    "andPrivacy": "and",
+    "privacyLink": "Privacy Policy",
+    "dashboardTitle": "My Account",
+    "welcomeBack": "Welcome back, {name}!",
+    "orders": "Orders",
+    "addresses": "Addresses",
+    "subscriptions": "Subscriptions",
+    "settings": "Settings",
+    "recentOrders": "Recent Orders",
+    "noOrders": "No orders yet.",
+    "shopNow": "Shop now",
+    "allOrders": "View all orders →",
+    "ordersTitle": "Orders",
+    "noOrdersYet": "No orders found.",
+    "items": "{count} items",
+    "tracking": "Tracking"
+  },
+  "blog": {
+    "title": "Blog & Guides",
+    "subtitle": "Sustainability in everyday life — knowledge that really helps.",
+    "comingSoon": "Coming soon.",
+    "backToBlog": "← Blog"
+  },
+  "producers": {
+    "title": "Our Producers",
+    "subtitle": "We work directly with verified producers from Germany and the EU. Transparency and quality are our promise.",
+    "comingSoon": "Producers coming soon.",
+    "visitWebsite": "Visit website →"
+  },
+  "subscriptions": {
+    "title": "Subscription Boxes",
+    "subtitle": "Your sustainable pantry — automated, convenient, always fresh. Pause or cancel at any time.",
+    "noCancellation": "All subscriptions can be paused or cancelled online at any time. No minimum contract. No fine print.",
+    "startSubscription": "Start Subscription",
+    "plans": {
+      "clean": {
+        "name": "Cleaning Plan", "price": "from €18/month",
+        "desc": "Refillable cleaning concentrates, microfibre cloths and accessories. Free shipping from month 2.",
+        "f1": "Cancel monthly", "f2": "Free from month 2", "f3": "10% subscription discount"
+      },
+      "pantry": {
+        "name": "Organic Pantry Plan", "price": "from €22/month",
+        "desc": "Regional organic spices, honey, teas and pulses. Seasonally curated.",
+        "f1": "Seasonal selection", "f2": "Organically certified", "f3": "Flexibly pausable"
+      },
+      "care": {
+        "name": "Personal Care Plan", "price": "from €24/month",
+        "desc": "Solid shampoos, natural deodorants and dental care without plastic.",
+        "f1": "Plastic-free", "f2": "Natural cosmetics", "f3": "Customisable"
+      },
+      "gift": {
+        "name": "Gift Plan", "price": "from €35/month",
+        "desc": "Surprise boxes — as a gift or for yourself. Newly curated every month.",
+        "f1": "Surprise box", "f2": "Gift card included", "f3": "Free shipping"
+      }
+    }
+  },
+  "affiliate": {
+    "title": "Partner Recommendations",
+    "subtitle": "Products and services we personally consider sustainable and recommendable.",
+    "disclosure": "Notice: This page contains affiliate links. We receive a commission for purchases made through these links. No extra costs for you. Our recommendations are independent and based on our own assessment.",
+    "comingSoon": "Partner products coming soon.",
+    "toPartner": "To partner →"
+  },
+  "about": {
+    "title": "About Grüne Markt",
+    "missionTitle": "Our Mission",
+    "missionText": "Grüne Markt makes sustainable shopping easy, trustworthy and affordable. We connect consumers directly with German and European producers who uphold genuine ecological standards — not just promises.",
+    "standardsTitle": "Our Sustainability Standards",
+    "certsTitle": "Verified Organic Certificates",
+    "certsDesc": "We verify certificates directly with the control bodies. Only genuinely certified products carry our organic seal.",
+    "chainTitle": "Transparent Supply Chains",
+    "chainDesc": "We publish country of origin and producer for every product.",
+    "plasticTitle": "Plastic Reduction",
+    "plasticDesc": "Preference for low-packaging, refillable or compostable products.",
+    "euTitle": "EU-focused",
+    "euDesc": "Short transport routes through focus on German and EU suppliers.",
+    "complianceTitle": "Compliance & Responsibility",
+    "lucidLabel": "LUCID Packaging Register:",
+    "lucidText": "We are registered under the Packaging Act. [Reg. no. to be entered]",
+    "dualLabel": "Dual System:",
+    "dualText": "We participate in a dual system and report packaging quantities.",
+    "bioLabel": "Organic labeling:",
+    "bioText": "Only officially certified products are labeled organic. The EU organic logo is only used after verifying eligibility.",
+    "vatLabel": "VAT & OSS:",
+    "vatText": "We correctly report under German tax law and the EU OSS procedure for cross-border deliveries.",
+    "complianceNote": "The compliance details on this page are placeholders and must be confirmed with a tax advisor and relevant authorities before going live."
+  },
+  "faq": {
+    "title": "Frequently Asked Questions"
+  },
+  "contact": {
+    "title": "Contact",
+    "subtitle": "We respond within 1–2 business days.",
+    "name": "Name",
+    "email": "Email",
+    "subject": "Subject",
+    "message": "Message",
+    "send": "Send Message",
+    "sending": "Sending...",
+    "successTitle": "Thank you!",
+    "successDesc": "Your message has been sent. We will be in touch soon.",
+    "errorText": "Error sending message. Please try again."
+  },
+  "legal": {
+    "legalWarning": "Legal Notice",
+    "gdprWarning": "This is a placeholder. A fully GDPR-compliant privacy policy must be created by a qualified data protection advisor.",
+    "agbWarning": "These T&Cs are a placeholder and must be created by a German lawyer before going live.",
+    "withdrawalWarning": "The withdrawal notice must comply with the statutory template (EGBGB Art. 246a) and must be created by a German lawyer.",
+    "impressumTitle": "Legal Notice (Impressum)",
+    "privacyTitle": "Privacy Policy",
+    "termsTitle": "Terms & Conditions",
+    "withdrawalTitle": "Right of Withdrawal",
+    "shippingTitle": "Shipping & Returns"
+  },
+  "errors": {
+    "required": "This field is required",
+    "invalidEmail": "Invalid email address",
+    "minLength": "Minimum {min} characters required",
+    "invalidPostal": "Invalid postal code",
+    "serverError": "Server error. Please try again.",
+    "notFound": "Page not found",
+    "unauthorized": "Please log in to continue"
+  },
+  "lang": {
+    "switchLanguage": "Language",
+    "de": "Deutsch",
+    "en": "English"
+  }
+}

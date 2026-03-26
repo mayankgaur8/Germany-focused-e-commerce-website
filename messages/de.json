@@ -1,0 +1,431 @@
+{
+  "meta": {
+    "siteTitle": "Grüne Markt – Nachhaltig einkaufen aus Deutschland & EU",
+    "siteDescription": "Nachhaltiges Einkaufen: Bio-Lebensmittel, ökologische Haushaltsprodukte und regionale Produzenten aus Deutschland und der EU.",
+    "templateTitle": "%s | Grüne Markt"
+  },
+  "common": {
+    "addToCart": "In den Warenkorb",
+    "outOfStock": "Nicht vorrätig",
+    "loading": "Wird geladen...",
+    "error": "Ein Fehler ist aufgetreten. Bitte versuche es erneut.",
+    "back": "Zurück",
+    "continue": "Weiter",
+    "cancel": "Abbrechen",
+    "save": "Speichern",
+    "viewAll": "Alle anzeigen",
+    "close": "Schließen",
+    "optional": "optional",
+    "required": "Pflichtfeld",
+    "bestseller": "Bestseller",
+    "new": "Neu",
+    "bio": "Bio",
+    "curated": "Kuratiert",
+    "partner": "Partner",
+    "affiliate": "Affiliate",
+    "food": "Bio / Food",
+    "euOnly": "Versand nur in die EU",
+    "days14Return": "14 Tage Rückgaberecht",
+    "euShipping": "Versand in die gesamte EU",
+    "securePayment": "Sichere Zahlung",
+    "freeShipping": "Kostenloser Versand",
+    "inclVat": "inkl. MwSt."
+  },
+  "nav": {
+    "shop": "Shop",
+    "sustainableHome": "Nachhaltiges Heim",
+    "personalCare": "Körperpflege",
+    "foodBeverages": "Lebensmittel & Getränke",
+    "giftBoxes": "Geschenkboxen",
+    "producers": "Produzenten",
+    "blog": "Blog",
+    "subscriptions": "Abonnements",
+    "affiliate": "Affiliate-Deals",
+    "about": "Über uns",
+    "faq": "FAQ",
+    "contact": "Kontakt",
+    "search": "Suche",
+    "account": "Konto",
+    "cart": "Warenkorb",
+    "openMenu": "Menü öffnen",
+    "closeMenu": "Menü schließen"
+  },
+  "footer": {
+    "tagline": "Nachhaltig einkaufen — direkt von lokalen und europäischen Produzenten. Bio-zertifiziert, plastikreduziert, transparent.",
+    "lucidNote": "LUCID-Reg.-Nr.: [Registrierungsnummer eintragen]",
+    "shop": "Shop",
+    "sustainableHome": "Nachhaltiges Heim",
+    "personalCare": "Körperpflege",
+    "foodBeverages": "Lebensmittel & Getränke",
+    "giftBoxes": "Geschenkboxen",
+    "company": "Unternehmen",
+    "legal": "Rechtliches",
+    "about": "Über uns",
+    "producers": "Produzenten",
+    "blogGuides": "Blog & Ratgeber",
+    "faq": "FAQ",
+    "contact": "Kontakt",
+    "impressum": "Impressum",
+    "privacy": "Datenschutz",
+    "terms": "AGB",
+    "withdrawal": "Widerrufsrecht",
+    "shippingReturns": "Versand & Rücksendung",
+    "subscriptions": "Abonnements",
+    "affiliateDeals": "Affiliate-Deals",
+    "allRightsReserved": "Alle Rechte vorbehalten.",
+    "sslSecured": "SSL-gesichert",
+    "packagingRegistered": "Verpackungsregistriert",
+    "returnPolicy": "14 Tage Rückgaberecht",
+    "euShipping": "EU-weiter Versand",
+    "vatNote": "Alle Preise inkl. der gesetzlichen MwSt. zzgl. Versandkosten. Irrtümer vorbehalten."
+  },
+  "home": {
+    "hero": {
+      "badge": "Nachhaltig aus Deutschland & EU",
+      "title": "Besser einkaufen.",
+      "titleHighlight": "Bewusst leben.",
+      "description": "Entdecke Bio-Lebensmittel, plastikfreie Haushaltsprodukte und nachhaltige Körperpflege — direkt von verifizierten deutschen und europäischen Produzenten.",
+      "cta": "Jetzt entdecken",
+      "ctaProducers": "Unsere Produzenten",
+      "trust1": "14 Tage Widerrufsrecht",
+      "trust2": "Versand in die gesamte EU",
+      "trust3": "Sichere Zahlung",
+      "floatProducers": "Neue Produzenten",
+      "floatProducersCount": "+12 diese Woche",
+      "floatCertified": "Bio-zertifiziert",
+      "floatCertifiedSub": "100% verifiziert"
+    },
+    "trust": {
+      "sustainable": "Nachhaltig & Bio-zertifiziert",
+      "producers": "Deutsche & EU-Produzenten",
+      "packaging": "Verpackungsregistriert (LUCID)",
+      "returns": "14 Tage Widerrufsrecht",
+      "payment": "PayPal, Karte & Rechnung",
+      "shipping": "EU-weiter Versand"
+    },
+    "featured": {
+      "title": "Empfohlene Produkte",
+      "subtitle": "Handverlesen — nachhaltig, transparent, nachprüfbar.",
+      "viewAll": "Alle anzeigen",
+      "allProducts": "Alle Produkte"
+    },
+    "purposes": {
+      "title": "Shop nach Zweck",
+      "subtitle": "Finde genau das Richtige — nach dem was du brauchst, nicht nur nach Kategorie.",
+      "home": {
+        "title": "Zero-Waste Zuhause",
+        "description": "Nachfüllbare Reiniger, Glasflaschen, Bürsten ohne Plastik",
+        "badge": "Bestseller",
+        "cta": "Entdecken"
+      },
+      "pantry": {
+        "title": "Vorratskammer",
+        "description": "Bio-Gewürze, Honig, Tees und regionale Spezialitäten",
+        "badge": "Bio",
+        "cta": "Entdecken"
+      },
+      "gifts": {
+        "title": "Geschenkboxen",
+        "description": "Kuratierte Boxen für jeden Anlass — direkt versandfertig",
+        "badge": "Neu",
+        "cta": "Entdecken"
+      },
+      "eu": {
+        "title": "EU Sustainable Finds",
+        "description": "Besondere Produkte aus der EU — entdecke was Europa bietet",
+        "badge": "Kuratiert",
+        "cta": "Entdecken"
+      }
+    },
+    "featured": {
+      "title": "Empfohlene Produkte",
+      "subtitle": "Handverlesen — nachhaltig, transparent, nachprüfbar.",
+      "viewAll": "Alle anzeigen"
+    },
+    "producers": {
+      "title": "Unsere Produzenten",
+      "subtitle": "Wir arbeiten direkt mit verifizierten Erzeugern zusammen — keine langen Lieferketten, maximale Transparenz.",
+      "viewAll": "Alle Produzenten ansehen"
+    },
+    "subscription": {
+      "badge": "Abonnement",
+      "title": "Deine nachhaltige Vorratskammer — monatlich geliefert.",
+      "description": "Wähle dein Abo-Paket: Bio-Gewürze, Reinigungskonzentrate oder Körperpflegeprodukte — regelmäßig und bequem nach Hause.",
+      "benefit1": "Jederzeit pausierbar oder kündbar",
+      "benefit2": "10% Rabatt auf alle Abo-Bestellungen",
+      "benefit3": "Portofrei ab dem zweiten Monat",
+      "cta": "Abo entdecken",
+      "clean": { "title": "Reinigungs-Abo", "price": "ab €18/Monat" },
+      "pantry": { "title": "Bio-Vorrats-Abo", "price": "ab €22/Monat" },
+      "care": { "title": "Körperpflege-Abo", "price": "ab €24/Monat" },
+      "gift": { "title": "Geschenk-Abo", "price": "ab €35/Monat" }
+    },
+    "affiliate": {
+      "title": "Partner-Empfehlungen",
+      "subtitle": "Produkte unserer geprüften Partner — mit klarer Kennzeichnung.",
+      "disclosure": "* Affiliate-Links: Wir erhalten eine Provision für Käufe über diese Links, ohne dass dir zusätzliche Kosten entstehen. Dies beeinflusst nicht unsere Empfehlungen.",
+      "viewAll": "Alle ansehen",
+      "badge": "Affiliate *",
+      "toPartner": "Zum Partner →"
+    },
+    "blog": {
+      "title": "Ratgeber & Blog",
+      "subtitle": "Tipps für nachhaltigen Alltag.",
+      "viewAll": "Alle Artikel"
+    },
+    "producers": {
+      "title": "Unsere Produzenten",
+      "subtitle": "Wir arbeiten direkt mit Erzeugern zusammen — keine langen Lieferketten, maximale Transparenz.",
+      "viewAll": "Alle Produzenten ansehen"
+    },
+    "newsletter": {
+      "title": "Bleib informiert",
+      "subtitle": "Neue Produzenten, saisonale Produkte und Nachhaltigkeitstipps — direkt in dein Postfach.",
+      "placeholder": "deine@email.de",
+      "cta": "Anmelden",
+      "loading": "...",
+      "consentText": "Ich stimme zu, E-Mails von Grüne Markt zu erhalten. Meine Einwilligung kann ich jederzeit widerrufen. Weitere Informationen in der",
+      "privacyLink": "Datenschutzerklärung",
+      "successTitle": "Bitte bestätige deine E-Mail-Adresse!",
+      "successText": "Wir haben dir eine Bestätigungsmail gesendet (Double Opt-In).",
+      "errorText": "Fehler bei der Anmeldung. Bitte versuche es erneut."
+    }
+  },
+  "shop": {
+    "title": "Shop",
+    "productsCount": "{count} Produkte",
+    "allProducts": "Alle Produkte",
+    "categories": "Kategorien",
+    "noResults": "Keine Produkte gefunden.",
+    "noResultsDesc": "Versuche die Suche oder den Filter anzupassen."
+  },
+  "product": {
+    "addToCart": "In den Warenkorb",
+    "toPartner": "Zum Partner",
+    "quantity": "Menge",
+    "variant": "Variante",
+    "priceNote": "inkl. {rate}% MwSt. zzgl. Versandkosten",
+    "euShippingOnly": "Versand nur innerhalb der EU.",
+    "withdrawal14": "14 Tage Widerrufsrecht. Details in unserer",
+    "withdrawalLink": "Widerrufsbelehrung",
+    "sustainabilityTitle": "Nachhaltigkeit & Zertifizierungen",
+    "certificationsTitle": "Zertifizierungen",
+    "producerTitle": "Über den Produzenten",
+    "foodTitle": "Lebensmittelinformationen",
+    "ingredients": "Zutaten",
+    "allergens": "Allergene",
+    "storage": "Lagerung",
+    "bestBefore": "Mindesthaltbarkeit",
+    "origin": "Herkunft",
+    "affiliateDisclosure": "Affiliate-Link — wir erhalten eine Provision ohne Mehrkosten für dich."
+  },
+  "cart": {
+    "title": "Warenkorb",
+    "empty": "Dein Warenkorb ist leer",
+    "emptyDesc": "Entdecke unsere nachhaltigen Produkte.",
+    "toShop": "Zum Shop",
+    "summary": "Bestellübersicht",
+    "subtotal": "Zwischensumme",
+    "shipping": "Versand",
+    "shippingCalculated": "wird berechnet",
+    "total": "Gesamt",
+    "inclVat": "inkl. MwSt.",
+    "toCheckout": "Zur Kasse",
+    "continueShopping": "Weiter einkaufen"
+  },
+  "checkout": {
+    "title": "Kasse",
+    "stepAddress": "Adresse",
+    "stepPayment": "Zahlung",
+    "addressTitle": "Lieferadresse",
+    "firstName": "Vorname",
+    "lastName": "Nachname",
+    "company": "Firma",
+    "street": "Straße",
+    "houseNo": "Nr.",
+    "postalCode": "PLZ",
+    "city": "Stadt",
+    "country": "Land",
+    "continueToPayment": "Weiter zur Zahlung",
+    "paymentTitle": "Zahlungsmethode",
+    "newsletterConsent": "Ich möchte den Newsletter erhalten (optional). Einwilligung jederzeit widerrufbar.",
+    "termsNote": "Mit deiner Bestellung akzeptierst du unsere",
+    "termsLink": "AGB",
+    "andText": "und",
+    "privacyLink": "Datenschutzerklärung",
+    "placeOrder": "Jetzt kaufen (PayPal)",
+    "processing": "Wird verarbeitet...",
+    "payNow": "Jetzt bezahlen",
+    "stripe": { "label": "Kreditkarte / Debitkarte", "desc": "Visa, Mastercard, SEPA via Stripe" },
+    "paypal": { "label": "PayPal", "desc": "Sicher bezahlen mit PayPal" },
+    "countries": {
+      "DE": "Deutschland", "AT": "Österreich", "CH": "Schweiz",
+      "FR": "Frankreich", "NL": "Niederlande", "BE": "Belgien",
+      "IT": "Italien", "ES": "Spanien"
+    }
+  },
+  "orderSummary": {
+    "title": "Bestellübersicht",
+    "vat": "MwSt. {rate}%",
+    "net": "Netto",
+    "total": "Gesamt (inkl. MwSt.)"
+  },
+  "success": {
+    "title": "Vielen Dank für deine Bestellung!",
+    "orderNumber": "Bestellnummer:",
+    "info1": "Bestätigung wurde an deine E-Mail-Adresse gesendet.",
+    "info2": "Du erhältst eine Versandbenachrichtigung, sobald dein Paket unterwegs ist.",
+    "info3": "14 Tage Widerrufsrecht — Details in der",
+    "withdrawalLink": "Widerrufsbelehrung",
+    "viewOrders": "Bestellungen ansehen",
+    "continueShopping": "Weiter einkaufen"
+  },
+  "account": {
+    "loginTitle": "Anmelden",
+    "loginSubtitle": "Willkommen zurück bei Grüne Markt",
+    "email": "E-Mail-Adresse",
+    "password": "Passwort",
+    "loginCta": "Anmelden",
+    "loginLoading": "Anmelden...",
+    "noAccount": "Noch kein Konto?",
+    "register": "Registrieren",
+    "loginError": "Ungültige E-Mail-Adresse oder Passwort.",
+    "registerTitle": "Konto erstellen",
+    "registerSubtitle": "Nachhaltig einkaufen bei Grüne Markt",
+    "name": "Name",
+    "registerCta": "Konto erstellen",
+    "registerLoading": "Wird erstellt...",
+    "hasAccount": "Bereits ein Konto?",
+    "login": "Anmelden",
+    "termsConsent": "Mit der Registrierung akzeptierst du unsere",
+    "termsLink": "AGB",
+    "andPrivacy": "und",
+    "privacyLink": "Datenschutzerklärung",
+    "dashboardTitle": "Mein Konto",
+    "welcomeBack": "Willkommen zurück, {name}!",
+    "orders": "Bestellungen",
+    "addresses": "Adressen",
+    "subscriptions": "Abonnements",
+    "settings": "Einstellungen",
+    "recentOrders": "Letzte Bestellungen",
+    "noOrders": "Noch keine Bestellungen.",
+    "shopNow": "Jetzt einkaufen",
+    "allOrders": "Alle Bestellungen →",
+    "ordersTitle": "Bestellungen",
+    "noOrdersYet": "Keine Bestellungen vorhanden.",
+    "items": "{count} Artikel",
+    "tracking": "Tracking"
+  },
+  "blog": {
+    "title": "Blog & Ratgeber",
+    "subtitle": "Nachhaltigkeit im Alltag — Wissen, das wirklich hilft.",
+    "comingSoon": "Bald verfügbar.",
+    "backToBlog": "← Blog"
+  },
+  "producers": {
+    "title": "Unsere Produzenten",
+    "subtitle": "Wir arbeiten direkt mit verifizierten Erzeugern aus Deutschland und der EU zusammen. Transparenz und Qualität sind unser Versprechen.",
+    "comingSoon": "Produzenten werden bald hinzugefügt.",
+    "visitWebsite": "Website besuchen →"
+  },
+  "subscriptions": {
+    "title": "Abo-Boxen",
+    "subtitle": "Deine nachhaltige Vorratskammer — automatisch, bequem, immer frisch. Jederzeit pausierbar oder kündbar.",
+    "noCancellation": "Alle Abonnements können jederzeit online pausiert oder gekündigt werden. Keine Mindestlaufzeit. Kein Kleingedrucktes.",
+    "startSubscription": "Abo starten",
+    "plans": {
+      "clean": {
+        "name": "Reinigungs-Abo", "price": "ab €18/Monat",
+        "desc": "Nachfüllbare Reinigungskonzentrate, Mikrofasertücher und Zubehör. Portofrei ab dem 2. Monat.",
+        "f1": "Monatlich kündbar", "f2": "Portofrei ab Monat 2", "f3": "10% Abo-Rabatt"
+      },
+      "pantry": {
+        "name": "Bio-Vorrats-Abo", "price": "ab €22/Monat",
+        "desc": "Regionale Bio-Gewürze, Honig, Tees und Hülsenfrüchte. Saisonal zusammengestellt.",
+        "f1": "Saisonale Zusammenstellung", "f2": "Bio-zertifiziert", "f3": "Flexibel pausierbar"
+      },
+      "care": {
+        "name": "Körperpflege-Abo", "price": "ab €24/Monat",
+        "desc": "Feste Shampoos, natürliche Deodorants und Zahnpflegeprodukte ohne Plastik.",
+        "f1": "Plastikfrei", "f2": "Naturkosmetik", "f3": "Anpassbar"
+      },
+      "gift": {
+        "name": "Geschenk-Abo", "price": "ab €35/Monat",
+        "desc": "Überraschungsboxen — als Geschenk oder für dich selbst. Jeden Monat neu kuratiert.",
+        "f1": "Überraschungsbox", "f2": "Geschenkkarte inklusive", "f3": "Gratis-Versand"
+      }
+    }
+  },
+  "affiliate": {
+    "title": "Partner-Empfehlungen",
+    "subtitle": "Produkte und Dienste, die wir persönlich für nachhaltig und empfehlenswert halten.",
+    "disclosure": "Hinweis: Diese Seite enthält Affiliate-Links. Wir erhalten eine Provision für Käufe, die über diese Links getätigt werden. Dir entstehen keine zusätzlichen Kosten. Unsere Empfehlungen sind davon unabhängig und basieren auf eigener Prüfung.",
+    "comingSoon": "Partner-Produkte werden bald hinzugefügt.",
+    "toPartner": "Zum Partner →"
+  },
+  "about": {
+    "title": "Über Grüne Markt",
+    "missionTitle": "Unsere Mission",
+    "missionText": "Grüne Markt macht nachhaltiges Einkaufen einfach, vertrauenswürdig und erschwinglich. Wir verbinden Verbraucher direkt mit deutschen und europäischen Produzenten, die echte ökologische Standards einhalten — nicht nur Versprechen machen.",
+    "standardsTitle": "Unsere Nachhaltigkeitsstandards",
+    "certsTitle": "Verifizierte Bio-Zertifikate",
+    "certsDesc": "Wir prüfen Zertifikate direkt bei den Kontrollbehörden. Nur echte Bio-Produkte tragen unser Bio-Siegel.",
+    "chainTitle": "Transparente Lieferketten",
+    "chainDesc": "Wir veröffentlichen Herkunftsland und Produzenten für jedes Produkt.",
+    "plasticTitle": "Plastikreduktion",
+    "plasticDesc": "Bevorzugt verpackungsarme, nachfüllbare oder kompostierbare Produkte.",
+    "euTitle": "EU-weiter Fokus",
+    "euDesc": "Kurze Transportwege durch Fokus auf deutsche und EU-Lieferanten.",
+    "complianceTitle": "Compliance & Verantwortung",
+    "lucidLabel": "LUCID-Verpackungsregister:",
+    "lucidText": "Wir sind gemäß Verpackungsgesetz registriert. [Reg.-Nr. eintragen]",
+    "dualLabel": "Duales System:",
+    "dualText": "Wir nehmen an einem dualen System teil und melden Verpackungsmengen.",
+    "bioLabel": "Bio-Kennzeichnung:",
+    "bioText": "Nur offiziell zertifizierte Produkte werden als Bio ausgewiesen. Das EU-Bio-Logo wird nur nach Prüfung der Berechtigung verwendet.",
+    "vatLabel": "MwSt. & OSS:",
+    "vatText": "Wir versteuern korrekt nach deutschem Steuerrecht und dem EU-OSS-Verfahren für grenzüberschreitende Lieferungen.",
+    "complianceNote": "Die Compliance-Angaben auf dieser Seite sind Platzhalter und müssen vor dem Livegang mit dem zuständigen Steuerberater und ggf. der Lebensmittelüberwachung abgestimmt werden."
+  },
+  "faq": {
+    "title": "Häufige Fragen"
+  },
+  "contact": {
+    "title": "Kontakt",
+    "subtitle": "Wir antworten innerhalb von 1–2 Werktagen.",
+    "name": "Name",
+    "email": "E-Mail",
+    "subject": "Betreff",
+    "message": "Nachricht",
+    "send": "Nachricht senden",
+    "sending": "Wird gesendet...",
+    "successTitle": "Vielen Dank!",
+    "successDesc": "Deine Nachricht wurde gesendet. Wir melden uns bald.",
+    "errorText": "Fehler beim Senden. Bitte versuche es erneut."
+  },
+  "legal": {
+    "legalWarning": "Rechtshinweis",
+    "gdprWarning": "Diese Seite ist ein Platzhalter. Eine vollständige, DSGVO-konforme Datenschutzerklärung muss von einem deutschen Datenschutzbeauftragten oder Rechtsanwalt erstellt werden.",
+    "agbWarning": "Diese AGB sind ein Platzhalter und müssen vor dem Livegang von einem deutschen Rechtsanwalt erstellt werden. Nicht-konforme AGB sind abmahngefährdet.",
+    "withdrawalWarning": "Die Widerrufsbelehrung muss dem gesetzlichen Muster (EGBGB Art. 246a Anlage 1) entsprechen und von einem deutschen Rechtsanwalt erstellt werden.",
+    "impressumTitle": "Impressum",
+    "privacyTitle": "Datenschutzerklärung",
+    "termsTitle": "Allgemeine Geschäftsbedingungen (AGB)",
+    "withdrawalTitle": "Widerrufsrecht",
+    "shippingTitle": "Versand & Rücksendung"
+  },
+  "errors": {
+    "required": "Pflichtfeld",
+    "invalidEmail": "Ungültige E-Mail-Adresse",
+    "minLength": "Mindestens {min} Zeichen erforderlich",
+    "invalidPostal": "Ungültige PLZ",
+    "serverError": "Serverfehler. Bitte versuche es erneut.",
+    "notFound": "Seite nicht gefunden",
+    "unauthorized": "Bitte melde dich an"
+  },
+  "lang": {
+    "switchLanguage": "Sprache",
+    "de": "Deutsch",
+    "en": "English"
+  }
+}
